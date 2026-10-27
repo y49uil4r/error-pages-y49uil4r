@@ -1,0 +1,133 @@
+# ========================================
+# OPERATING SYSTEMS
+# ========================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*.~
+*~
+.*.swp
+.*.swo
+.*.swn
+.*.swx
+.*.lock
+.tmp
+.temp
+
+# ========================================
+# EDITORS AND DEVELOPMENT ENVIRONMENTS
+# ========================================
+
+# VS Code
+.vscode/
+*.code-workspace
+.history/
+*.vsix
+
+# IntelliJ / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+target/
+
+# Vim
+*.swp
+*.swo
+*.un~
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+.sublime-cache/
+.sublime-commands
+
+# ========================================
+# LOCAL CONFIGURATION FILES
+# ========================================
+
+.env
+.env.local
+.env.*.local
+*.local
+.secrets
+.config.local
+*.secret
+
+# ========================================
+# LOGS AND TEMPORARY FILES
+# ========================================
+
+*.log
+*.tmp
+*.temp
+*.cache
+*.pid
+*.lock
+*.seed
+*.backup
+
+# ========================================
+# DEPENDENCY AND BUILD FOLDERS
+# ========================================
+
+# Node
+node_modules/
+dist/
+build/
+
+# Python
+vendor/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# ========================================
+# PERSONAL OR EVIDENCE FOLDERS
+# ========================================
+
+zNotes/
+scratch/
+tmp/
+temp/
+
+# ========================================
+# CLOUDFLARE
+# ========================================
+
+.wrangler/
+
+# ========================================
+# IMAGES (hosted on Cloudflare R2)
+# ========================================
+
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.svg
+*.avif
+
+# Except favicon and logo if needed
+!favicon.ico
+!logo.svg

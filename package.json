@@ -1,0 +1,16 @@
+{
+  "name": "error-pages-y49uil4r",
+  "version": "1.0.0",
+  "description": "Centralized error pages for the y49uil4r ecosystem",
+  "private": true,
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify",
+    "build": "npm run build:css",
+    "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
+    "dev": "npm run build && npm run watch:css"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}
