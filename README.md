@@ -1,73 +1,70 @@
+
 # error-pages-y49uil4r
 
-Centralized error pages for the **y49uil4r** ecosystem.
+Páginas de error centralizadas para el ecosistema **y49uil4r**.
 
-**Templates:** 404, 500, 502, 503, 504
+**Plantillas:** 404, 500, 502, 503, 504
 **Stack:** Tailwind CSS v4 + Lucide + Inter + JetBrains Mono
 
 ---
 
-## What is this?
+## ¿Qué es esto?
 
-A centralized repository that contains the templates for all error pages
-used across the y49uil4r ecosystem. Each project copies the templates it
-needs from here.
+Un repositorio centralizado que contiene las plantillas para todas las páginas de error utilizadas en el ecosistema y49uil4r. Cada proyecto copia las plantillas que necesita desde aquí.
 
-## Why centralized?
+## ¿Por qué centralizado?
 
-- **No duplication:** One source of truth.
-- **Easy maintenance:** Update once, propagate everywhere.
-- **Consistency:** All projects use the same design.
-- **Scalability:** Adding a new project is trivial.
+- **Sin duplicación:** Una única fuente de verdad.
+- **Fácil mantenimiento:** Actualiza una vez, propaga en todas partes.
+- **Consistencia:** Todos los proyectos usan el mismo diseño.
+- **Escalabilidad:** Añadir un nuevo proyecto es trivial.
 
-## Templates
+## Plantillas
 
-| Template | Code | Icon | Use |
+| Plantilla | Código | Icono | Uso |
 | :--- | :--- | :--- | :--- |
-| [`404.html`](templates/404.html) | 404 | `search-x` | Not Found |
-| [`500.html`](templates/500.html) | 500 | `server-crash` | Internal Server Error |
-| [`502.html`](templates/502.html) | 502 | `unplug` | Bad Gateway |
-| [`503.html`](templates/503.html) | 503 | `wrench` | Service Unavailable |
-| [`504.html`](templates/504.html) | 504 | `clock` | Gateway Timeout |
+| [`404.html`](templates/404.html) | 404 | `search-x` | No Encontrado (Not Found) |
+| [`500.html`](templates/500.html) | 500 | `server-crash` | Error Interno del Servidor (Internal Server Error) |
+| [`502.html`](templates/502.html) | 502 | `unplug` | Puerta de Enlace Inválida (Bad Gateway) |
+| [`503.html`](templates/503.html) | 503 | `wrench` | Servicio No Disponible (Service Unavailable) |
+| [`504.html`](templates/504.html) | 504 | `clock` | Tiempo de Espera Agotado (Gateway Timeout) |
 
-**Note:** Cloudflare Pages only auto-detects `404.html`. The other
-templates (500, 502, 503, 504) require a paid plan (Custom Errors) or a
-Worker to be served.
+**Nota:** Cloudflare Pages solo detecta automáticamente el archivo `404.html`. Las otras plantillas (500, 502, 503, 504) requieren un plan de pago (Custom Errors) o un Worker para ser servidas.
 
-## Design
+## Diseño
 
-All templates share a common design:
+Todas las plantillas comparten un diseño común:
 
-- **Centered layout** — no card, no columns, no images.
-- **Status badge** — slate gray with animated dot.
-- **Circular icon** — Lucide icon in a soft gray circle.
-- **Large code** — the HTTP code as the hero element.
-- **Mono label** — the error name in JetBrains Mono.
-- **Description** — short, human-readable explanation.
-- **CTA** — "Back to the hub" (slate button) + "Report an issue" (link).
-- **Footer** — copyright + license links.
+- **Diseño centrado** — sin tarjeta, sin columnas, sin imágenes.
+- **Insignia de estado** — gris pizarra con un punto animado.
+- **Icono circular** — icono de Lucide en un círculo gris suave.
+- **Código grande** — el código HTTP como elemento principal.
+- **Etiqueta mono** — el nombre del error en JetBrains Mono.
+- **Descripción** — explicación breve y legible para humanos.
+- **CTA** — "Volver al hub" (botón gris) + "Reportar un problema" (enlace).
+- **Pie de página** — copyright + enlaces de licencia.
 
 ## Stack
 
-- **HTML** — Semantic markup.
-- **CSS** — [Tailwind CSS v4](https://tailwindcss.com/) (build time).
-- **Icons** — [Lucide](https://lucide.dev/) (via CDN).
-- **Fonts** — [Inter](https://fonts.google.com/specimen/Inter) + [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono).
-- **Hosting** — N/A (this is a template repo, not a deployed site).
+- **HTML** — Marcado semántico.
+- **CSS** — [Tailwind CSS v4](https://tailwindcss.com/) (en tiempo de compilación).
+- **Iconos** — [Lucide](https://lucide.dev/) (vía CDN).
+- **Fuentes** — [Inter](https://fonts.google.com/specimen/Inter) + [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono).
+- **Alojamiento** — N/A (este es un repositorio de plantillas, no un sitio desplegado).
 
-## Structure
+## Estructura
 
 ```
 error-pages-y49uil4r/
 ├── README.md
-├── LICENSE                       # MIT (code)
-├── LICENSE-CONTENT               # All Rights Reserved (content)
+├── LICENSE                       # MIT (código)
+├── LICENSE-CONTENT               # Todos los derechos reservados (contenido)
 ├── .gitignore
 ├── package.json
 ├── src/
-│   └── input.css                 # Tailwind directives
+│   └── input.css                 # Directivas de Tailwind
 ├── dist/
-│   └── output.css                # Generated (gitignored)
+│   └── output.css                # Generado (ignorado por git)
 ├── templates/
 │   ├── 404.html
 │   ├── 500.html
@@ -75,31 +72,31 @@ error-pages-y49uil4r/
 │   ├── 503.html
 │   └── 504.html
 ├── docs/
-│   ├── PROPAGATION.md            # How to propagate to projects
-│   ├── CUSTOMIZATION.md          # How to customize each template
-│   └── CHECKLIST.md              # Verification checklist
+│   ├── PROPAGATION.md            # Cómo propagar a los proyectos
+│   ├── CUSTOMIZATION.md          # Cómo personalizar cada plantilla
+│   └── CHECKLIST.md              # Lista de verificación
 └── scripts/
-    └── propagate.sh              # Automatic propagation script
+    └── propagate.sh              # Script de propagación automática
 ```
 
-## How to use
+## Cómo usar
 
-### 1. Propagate manually
+### 1. Propagar manualmente
 
 ```bash
-# From error-pages-y49uil4r
+# Desde error-pages-y49uil4r
 cp templates/404.html ~/GitHub/mi-proyecto/
 cp src/input.css ~/GitHub/mi-proyecto/src/
 ```
 
-### 2. Propagate with the script
+### 2. Propagar con el script
 
 ```bash
-# From error-pages-y49uil4r
+# Desde error-pages-y49uil4r
 ./scripts/propagate.sh ~/GitHub/mi-proyecto
 ```
 
-### 3. Build the CSS
+### 3. Compilar el CSS
 
 ```bash
 cd ~/GitHub/mi-proyecto
@@ -107,59 +104,59 @@ npm install
 npm run build
 ```
 
-### 4. Verify
+### 4. Verificar
 
 ```bash
 grep "text-6xl" dist/output.css
 ```
 
-### 5. Test locally
+### 5. Probar localmente
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Open: `http://localhost:8000/404.html`
+Abrir: `http://localhost:8000/404.html`
 
-## Documentation
+## Documentación
 
-- **[docs/PROPAGATION.md](docs/PROPAGATION.md)** — How to propagate the templates to any project.
-- **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)** — How to customize icons, colors, text, and more.
-- **[docs/CHECKLIST.md](docs/CHECKLIST.md)** — Verification checklist for each propagation.
+- **[docs/PROPAGATION.md](docs/PROPAGATION.md)** — Cómo propagar las plantillas a cualquier proyecto.
+- **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)** — Cómo personalizar iconos, colores, texto y más.
+- **[docs/CHECKLIST.md](docs/CHECKLIST.md)** — Lista de verificación para cada propagación.
 
-## Build
+## Compilación
 
 ```bash
-# Install dependencies
+# Instalar dependencias
 npm install
 
-# Build CSS
+# Compilar CSS
 npm run build
 
-# Watch CSS (development)
+# Observar CSS (desarrollo)
 npm run watch:css
 ```
 
-## License
+## Licencia
 
-This repository contains **code** and **content**, licensed separately.
+Este repositorio contiene **código** y **contenido**, licenciados por separado.
 
-### Code
-All source code (HTML, CSS, scripts) is licensed under the **MIT License**. See [LICENSE](LICENSE).
+### Código
+Todo el código fuente (HTML, CSS, scripts) está licenciado bajo la **Licencia MIT**. Ver [LICENSE](LICENSE).
 
-### Content
-All content (design, documentation, templates) is **All Rights Reserved**. See [LICENSE-CONTENT](LICENSE-CONTENT).
+### Contenido
+Todo el contenido (diseño, documentación, plantillas) es **Todos los Derechos Reservados**. Ver [LICENSE-CONTENT](LICENSE-CONTENT).
 
-### Third-Party Assets
-Any third-party assets (Lucide icons, fonts) are licensed under their respective licenses.
+### Recursos de terceros
+Cualquier recurso de terceros (iconos de Lucide, fuentes) está licenciado bajo sus respectivas licencias.
 
-## Contact
+## Contacto
 
 - **Email:** hello@y49uil4r.com
 - **GitHub:** [@y49uil4r](https://github.com/y49uil4r)
-- **Website:** [https://y49uil4r.com](https://y49uil4r.com)
+- **Sitio Web:** [https://y49uil4r.com](https://y49uil4r.com)
 
 ---
 
 **Fast & Secure by Design.**
-**Teaching is also securing.**
+**Enseñar también es asegurar.**
