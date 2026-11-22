@@ -89,6 +89,9 @@ target/
 node_modules/
 dist/
 build/
+dist/
+.wrangler/
+package-lock.json
 
 # Python
 vendor/
@@ -130,4 +133,8 @@ temp/
 
 # Except favicon and logo if needed
 !favicon.ico
-!logo.svg
+!favicon.svg
+!favicon-96x96.png
+!web-app-manifest-192x192.png
+!web-app-manifest-512x512.png
+!apple-touch-icon.png

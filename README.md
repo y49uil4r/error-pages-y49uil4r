@@ -152,9 +152,9 @@ Cualquier recurso de terceros (iconos de Lucide, fuentes) está licenciado bajo 
 
 ## Contacto
 
-- **Email:** hello@y49uil4r.com
+- **Email:** me@y49uil4r.com
 - **GitHub:** [@y49uil4r](https://github.com/y49uil4r)
-- **Sitio Web:** [https://y49uil4r.com](https://y49uil4r.com)
+- **Sitio Web:** [https://me.y49uil4r.com](https://me.y49uil4r.com)
 
 ---
 
