@@ -1,162 +1,167 @@
 
 # error-pages-y49uil4r
 
-Páginas de error centralizadas para el ecosistema **y49uil4r**.
+Centralized error pages for the **y49uil4r** ecosystem.
 
-**Plantillas:** 404, 500, 502, 503, 504
-**Stack:** Tailwind CSS v4 + Lucide + Inter + JetBrains Mono
+**Templates:** 400, 401, 403, 404, 410, 429, 500, 502, 503, 504
+**Stack:** Tailwind CSS v4 + Lucide + Inter + JetBrains Mono + Cloudflare Workers (Wrangler)
 
 ---
 
-## ¿Qué es esto?
+## What is this?
 
-Un repositorio centralizado que contiene las plantillas para todas las páginas de error utilizadas en el ecosistema y49uil4r. Cada proyecto copia las plantillas que necesita desde aquí.
+A centralized repository containing all the error page templates used across the y49uil4r ecosystem. Each project copies the templates it needs from here, ensuring a consistent design language everywhere.
 
-## ¿Por qué centralizado?
+## Why centralized?
 
-- **Sin duplicación:** Una única fuente de verdad.
-- **Fácil mantenimiento:** Actualiza una vez, propaga en todas partes.
-- **Consistencia:** Todos los proyectos usan el mismo diseño.
-- **Escalabilidad:** Añadir un nuevo proyecto es trivial.
+- **No duplication:** A single source of truth.
+- **Easy maintenance:** Update once, propagate everywhere.
+- **Consistency:** Every project uses the same design system.
+- **Scalability:** Adding a new project is trivial.
 
-## Plantillas
+## Templates
 
-| Plantilla | Código | Icono | Uso |
+| Template | Code | Icon | Usage |
 | :--- | :--- | :--- | :--- |
-| [`404.html`](templates/404.html) | 404 | `search-x` | No Encontrado (Not Found) |
-| [`500.html`](templates/500.html) | 500 | `server-crash` | Error Interno del Servidor (Internal Server Error) |
-| [`502.html`](templates/502.html) | 502 | `unplug` | Puerta de Enlace Inválida (Bad Gateway) |
-| [`503.html`](templates/503.html) | 503 | `wrench` | Servicio No Disponible (Service Unavailable) |
-| [`504.html`](templates/504.html) | 504 | `clock` | Tiempo de Espera Agotado (Gateway Timeout) |
+| [`400.html`](templates/400.html) | 400 | `circle-alert` | Bad Request |
+| [`401.html`](templates/401.html) | 401 | `key-round` | Unauthorized (Sign in required) |
+| [`403.html`](templates/403.html) | 403 | `shield-off` | Forbidden (Access Denied) |
+| [`404.html`](templates/404.html) | 404 | `search-x` | Not Found |
+| [`410.html`](templates/410.html) | 410 | `file-x` | Gone (Content removed permanently) |
+| [`429.html`](templates/429.html) | 429 | `gauge` | Too Many Requests (Rate limited) |
+| [`500.html`](templates/500.html) | 500 | `server-crash` | Internal Server Error |
+| [`502.html`](templates/502.html) | 502 | `unplug` | Bad Gateway |
+| [`503.html`](templates/503.html) | 503 | `wrench` | Service Unavailable |
+| [`504.html`](templates/504.html) | 504 | `clock` | Gateway Timeout |
 
-**Nota:** Cloudflare Pages solo detecta automáticamente el archivo `404.html`. Las otras plantillas (500, 502, 503, 504) requieren un plan de pago (Custom Errors) o un Worker para ser servidas.
+> **Note:** Cloudflare Pages only automatically serves `404.html` for not-found routes. The other templates require either a paid plan (Custom Errors) or a Worker (which is what this project uses via `wrangler.jsonc` with `not_found_handling: "404-page"`) to be served correctly.
 
-## Diseño
+## Design
 
-Todas las plantillas comparten un diseño común:
+All templates share a common, minimal design:
 
-- **Diseño centrado** — sin tarjeta, sin columnas, sin imágenes.
-- **Insignia de estado** — gris pizarra con un punto animado.
-- **Icono circular** — icono de Lucide en un círculo gris suave.
-- **Código grande** — el código HTTP como elemento principal.
-- **Etiqueta mono** — el nombre del error en JetBrains Mono.
-- **Descripción** — explicación breve y legible para humanos.
-- **CTA** — "Volver al hub" (botón gris) + "Reportar un problema" (enlace).
-- **Pie de página** — copyright + enlaces de licencia.
+- **Centered layout** — no card, no columns, no images.
+- **Status badge** — slate gray with an animated dot.
+- **Circular icon** — Lucide icon inside a soft gray circle.
+- **Large code** — the HTTP status code as the main element.
+- **Mono label** — the error name in JetBrains Mono.
+- **Description** — a brief, human-readable explanation.
+- **CTA** — "Back to the hub" (gray button) + "Report an issue" (link).
+- **Footer** — canonical y49 Ecosystem footer with ecosystem links.
 
 ## Stack
 
-- **HTML** — Marcado semántico.
-- **CSS** — [Tailwind CSS v4](https://tailwindcss.com/) (en tiempo de compilación).
-- **Iconos** — [Lucide](https://lucide.dev/) (vía CDN).
-- **Fuentes** — [Inter](https://fonts.google.com/specimen/Inter) + [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono).
-- **Alojamiento** — N/A (este es un repositorio de plantillas, no un sitio desplegado).
+- **HTML** — Semantic markup.
+- **CSS** — [Tailwind CSS v4](https://tailwindcss.com/) (compiled at build time).
+- **Icons** — [Lucide](https://lucide.dev/) (via CDN).
+- **Fonts** — [Inter](https://fonts.google.com/specimen/Inter) + [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono).
+- **Hosting / Dev** — [Cloudflare Workers](https://workers.cloudflare.com/) via [Wrangler](https://developers.cloudflare.com/workers/wrangler/).
 
-## Estructura
+## Project Structure
 
 ```
 error-pages-y49uil4r/
 ├── README.md
-├── LICENSE                       # MIT (código)
-├── LICENSE-CONTENT               # Todos los derechos reservados (contenido)
-├── .gitignore
-├── package.json
+├── LICENSE                       # MIT (code)
+├── LICENSE-CONTENT               # All Rights Reserved (content)
+├── package.json                  # Build scripts & dev dependencies
+├── wrangler.jsonc                # Cloudflare Workers config
+├── index.html                    # Preview page for all templates
+├── _headers                      # Cloudflare headers rules
+├── site.webmanifest              # PWA manifest
+├── favicon.ico / favicon.svg     # Icons
+├── apple-touch-icon.png
+├── web-app-manifest-*.png
+├── ABOUT
 ├── src/
-│   └── input.css                 # Directivas de Tailwind
-├── dist/
-│   └── output.css                # Generado (ignorado por git)
+│   ├── input.css                 # Tailwind entry point (@import "tailwindcss")
+│   ├── app.js                    # Ecosystem hub logic (optional)
+│   └── error.js                  # Generic error page script (Lucide + CTAs)
 ├── templates/
+│   ├── 400.html
+│   ├── 401.html
+│   ├── 403.html
 │   ├── 404.html
+│   ├── 410.html
+│   ├── 429.html
 │   ├── 500.html
 │   ├── 502.html
 │   ├── 503.html
 │   └── 504.html
-├── docs/
-│   ├── PROPAGATION.md            # Cómo propagar a los proyectos
-│   ├── CUSTOMIZATION.md          # Cómo personalizar cada plantilla
-│   └── CHECKLIST.md              # Lista de verificación
-└── scripts/
-    └── propagate.sh              # Script de propagación automática
+└── dist/                         # Generated (ignored by git)
+    ├── output.css
+    ├── error.js
+    ├── app.js
+    ├── index.html
+    └── *.html
 ```
 
-## Cómo usar
+## Usage
 
-### 1. Propagar manualmente
-
-```bash
-# Desde error-pages-y49uil4r
-cp templates/404.html ~/GitHub/mi-proyecto/
-cp src/input.css ~/GitHub/mi-proyecto/src/
-```
-
-### 2. Propagar con el script
+### 1. Build and preview locally
 
 ```bash
-# Desde error-pages-y49uil4r
-./scripts/propagate.sh ~/GitHub/mi-proyecto
-```
-
-### 3. Compilar el CSS
-
-```bash
-cd ~/GitHub/mi-proyecto
+# Install dependencies
 npm install
+
+# Build all assets (CSS, JS, static files)
 npm run build
+
+# Start the dev server (Wrangler + Tailwind watch)
+npm run dev
 ```
 
-### 4. Verificar
+Then open: `http://localhost:8787/` (index) or `http://localhost:8787/404` (any error page).
+
+### 2. Propagate manually to another project
+
+```bash
+# From error-pages-y49uil4r
+cp templates/404.html ~/GitHub/my-project/
+cp src/input.css ~/GitHub/my-project/src/
+cp src/error.js ~/GitHub/my-project/src/
+```
+
+### 3. Verify the output
 
 ```bash
 grep "text-6xl" dist/output.css
 ```
 
-### 5. Probar localmente
+## Available Scripts
 
-```bash
-python3 -m http.server 8000
-```
+| Script | Description |
+| :--- | :--- |
+| `npm run clean` | Remove `dist/` |
+| `npm run build:css` | Compile Tailwind CSS (minified) |
+| `npm run build:js` | Copy JS files to `dist/` |
+| `npm run build:static` | Copy HTML, manifest, icons and metadata to `dist/` |
+| `npm run build` | Full pipeline (clean + static + css + js) |
+| `npm run watch:css` | Watch and rebuild CSS on changes |
+| `npm run dev` | Build + run `wrangler dev` and `watch:css` concurrently |
+| `npm run preview` | Build + run `wrangler dev` |
+| `npm run deploy` | Build + deploy to Cloudflare Workers |
 
-Abrir: `http://localhost:8000/404.html`
+## License
 
-## Documentación
+This repository contains **code** and **content**, licensed separately.
 
-- **[docs/PROPAGATION.md](docs/PROPAGATION.md)** — Cómo propagar las plantillas a cualquier proyecto.
-- **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)** — Cómo personalizar iconos, colores, texto y más.
-- **[docs/CHECKLIST.md](docs/CHECKLIST.md)** — Lista de verificación para cada propagación.
+### Code
+All source code (HTML, CSS, scripts) is licensed under the **MIT License**. See [LICENSE](LICENSE).
 
-## Compilación
+### Content
+All content (design, documentation, templates) is **All Rights Reserved**. See [LICENSE-CONTENT](LICENSE-CONTENT).
 
-```bash
-# Instalar dependencias
-npm install
+### Third-party assets
+Any third-party assets (Lucide icons, fonts) are licensed under their respective licenses.
 
-# Compilar CSS
-npm run build
+## Contact
 
-# Observar CSS (desarrollo)
-npm run watch:css
-```
-
-## Licencia
-
-Este repositorio contiene **código** y **contenido**, licenciados por separado.
-
-### Código
-Todo el código fuente (HTML, CSS, scripts) está licenciado bajo la **Licencia MIT**. Ver [LICENSE](LICENSE).
-
-### Contenido
-Todo el contenido (diseño, documentación, plantillas) es **Todos los Derechos Reservados**. Ver [LICENSE-CONTENT](LICENSE-CONTENT).
-
-### Recursos de terceros
-Cualquier recurso de terceros (iconos de Lucide, fuentes) está licenciado bajo sus respectivas licencias.
-
-## Contacto
-
-- **Email:** me@y49uil4r.com
+- **Email:** [me@y49uil4r.com](mailto:me@y49uil4r.com)
 - **GitHub:** [@y49uil4r](https://github.com/y49uil4r)
-- **Sitio Web:** [https://me.y49uil4r.com](https://me.y49uil4r.com)
+- **Website:** [https://me.y49uil4r.com](https://me.y49uil4r.com)
 
 ---
 
 **Fast & Secure by Design.**
-**Enseñar también es asegurar.**
+**Teaching is also securing.**

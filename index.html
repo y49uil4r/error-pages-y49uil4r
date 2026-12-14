@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error Pages · y49 Ecosystem</title>
+  <meta name="description" content="Centralized error pages for the y49uil4r ecosystem. 400, 401, 403, 404, 410, 429, 500, 502, 503 and 504 with a coherent design." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Favicons / manifest (same assets you copy in build:static) -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Tailwind v4 compiled by @tailwindcss/cli -->
+  <link rel="stylesheet" href="/output.css" />
+</head>
+
+<body class="min-h-full bg-slate-50 text-slate-900 antialiased font-sans selection:bg-slate-900/10 selection:text-slate-900">
+
+  <!-- Subtle decorative background (coherent with error pages) -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-slate-200/60 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 h-[28rem] w-[28rem] translate-x-1/3 translate-y-1/3 rounded-full bg-slate-200/40 blur-3xl"></div>
+  </div>
+
+  <div class="mx-auto flex min-h-screen max-w-3xl flex-col px-6 py-12 sm:py-16">
+
+    <!-- Hero -->
+    <main class="flex flex-1 flex-col justify-center py-16">
+      <p class="mb-4 text-xs font-mono uppercase tracking-widest text-slate-500">
+        Centralized error pages
+      </p>
+      <h1 class="text-balance text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+        A coherent set of error pages for the whole ecosystem.
+      </h1>
+      <p class="mt-4 max-w-xl text-pretty text-slate-500">
+        Ten static templates, a single design system and edge deployment.
+        Pick a code to preview it.
+      </p>
+
+      <!-- Error code grid -->
+      <ul class="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2" role="list">
+        <!-- 400 -->
+        <li>
+          <a href="/400.html" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 hover:border-slate-300 hover:bg-white transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-lg font-semibold text-slate-900">400</span>
+              <span class="text-sm text-slate-600">Bad Request</span>
+            </div>
+            <span class="text-slate-300 group-hover:text-slate-600 transition-colors" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <!-- 401 -->
+        <li>
+          <a href="/401.html" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 hover:border-slate-300 hover:bg-white transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-lg font-semibold text-slate-900">401</span>
+              <span class="text-sm text-slate-600">Unauthorized</span>
+            </div>
+            <span class="text-slate-300 group-hover:text-slate-600 transition-colors" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <!-- 403 -->
+        <li>
+          <a href="/403.html" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 hover:border-slate-300 hover:bg-white transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-lg font-semibold text-slate-900">403</span>
+              <span class="text-sm text-slate-600">Forbidden</span>
+            </div>
+            <span class="text-slate-300 group-hover:text-slate-600 transition-colors" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <!-- 404 -->
+        <li>
+          <a href="/404.html" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 hover:border-slate-300 hover:bg-white transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-lg font-semibold text-slate-900">404</span>
+              <span class="text-sm text-slate-600">Not Found</span>
+            </div>
+            <span class="text-slate-300 group-hover:text-slate-600 transition-colors" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <!-- 410 -->
+        <li>
+          <a href="/410.html" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 hover:border-slate-300 hover:bg-white transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-lg font-semibold text-slate-900">410</span>
+              <span class="text-sm text-slate-600">Gone</span>
+            </div>
+            <span class="text-slate-300 group-hover:text-slate-600 transition-colors" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <!-- 429 -->
+        <li>
+          <a href="/429.html" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 hover:border-slate-300 hover:bg-white transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-lg font-semibold text-slate-900">429</span>
+              <span class="text-sm text-slate-600">Too Many Requests</span>
+            </div>
+            <span class="text-slate-300 group-hover:text-slate-600 transition-colors" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <!-- 500 -->
+        <li>
+          <a href="/500.html" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 hover:border-slate-300 hover:bg-white transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-lg font-semibold text-slate-900">500</span>
+              <span class="text-sm text-slate-600">Internal Server Error</span>
+            </div>
+            <span class="text-slate-300 group-hover:text-slate-600 transition-colors" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <!-- 502 -->
+        <li>
+          <a href="/502.html" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 hover:border-slate-300 hover:bg-white transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-lg font-semibold text-slate-900">502</span>
+              <span class="text-sm text-slate-600">Bad Gateway</span>
+            </div>
+            <span class="text-slate-300 group-hover:text-slate-600 transition-colors" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <!-- 503 -->
+        <li>
+          <a href="/503.html" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 hover:border-slate-300 hover:bg-white transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-lg font-semibold text-slate-900">503</span>
+              <span class="text-sm text-slate-600">Service Unavailable</span>
+            </div>
+            <span class="text-slate-300 group-hover:text-slate-600 transition-colors" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <!-- 504 -->
+        <li>
+          <a href="/504.html" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 hover:border-slate-300 hover:bg-white transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-lg font-semibold text-slate-900">504</span>
+              <span class="text-sm text-slate-600">Gateway Timeout</span>
+            </div>
+            <span class="text-slate-300 group-hover:text-slate-600 transition-colors" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Technical note -->
+      <p class="mt-10 text-xs font-mono text-slate-400">
+        static · tailwind v4 · cloudflare assets
+      </p>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-[10px] text-slate-400 mt-16">
+      <p>
+        © 2026 ·
+        <a id="ecosystem-link" href="https://y49uil4r.dev/" class="hover:text-slate-700 transition-colors">y49 Ecosystem</a> ·
+        <a href="ABOUT" class="hover:text-slate-700 transition-colors">About y49 Ecosystem</a> ·
+        <a id="contact-link" href="mailto:hello@y49uil4r.com" class="hover:text-slate-700 transition-colors">Contact</a> ·
+        <a id="security-link" href="/.well-known/security.txt" class="hover:text-slate-700 transition-colors">Security.txt</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- JS -->
+  <script src="/app.js" defer></script>
+</body>
+</html>

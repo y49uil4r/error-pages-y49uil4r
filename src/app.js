@@ -7,11 +7,14 @@
 // Centralized ecosystem configuration
 // ============================================================
 const ecosystem = [
-    { domain: 'me.y49uil4r.com', name: 'Personal Website', icon: 'user' },
+    { domain: 'me.y49uil4r.com', name: 'About me', icon: 'user' },
     { domain: 'port.y49uil4r.dev', name: 'Portfolio', icon: 'briefcase' },
-    { domain: 'books.y49uil4r.dev', name: 'Books Library', icon: 'book-open' },
-    { domain: 'web.lab-loc.dev', name: 'Our LAB [ LAB.LOCAL ]', icon: 'flask-conical' },
-    { domain: 'status.lab-loc.dev', name: 'Status Dashboard', icon: 'activity' }
+    { domain: 'books.y49uil4r.dev', name: 'My Books', icon: 'book-open' },
+    { domain: 'notes.y49uil4r.com', name: 'Notes', icon: 'notebook-text' },
+    { domain: 'github.com/orgs/y49-lab', name: 'Lab', icon: 'flask-conical' },
+    { domain: 'github.com/orgs/y49-lab/discussions/', name: 'Discussions', icon: 'messages-square'},
+    { domain: 'toolbox.y49uil4r.dev', name: 'Toolbox', icon: 'wrench'},
+    { domain: 'status.y49uil4r.dev', name: 'System Health', icon: 'activity'}
 ];
 
 const currentHost = window.location.hostname;

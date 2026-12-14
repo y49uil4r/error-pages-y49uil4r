@@ -4,14 +4,18 @@
   "description": "Centralized error pages for the y49uil4r ecosystem",
   "private": true,
   "scripts": {
-    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify",
-    "build": "npm run build:css",
-    "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
-    "dev": "npm run build && npm run watch:css"
+    "clean": "rm -rf dist",
+    "build:css": "mkdir -p dist && npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify",
+    "build:js": "cp ./src/app.js ./dist/app.js && cp ./src/error.js ./dist/error.js",
+    "build:static": "mkdir -p dist && cp ./index.html ./templates/400.html ./templates/401.html ./templates/403.html ./templates/404.html ./templates/410.html ./templates/429.html ./templates/500.html ./templates/502.html ./templates/503.html ./templates/504.html ./_headers ./site.webmanifest ./favicon.ico ./favicon.svg ./favicon-96x96.png ./apple-touch-icon.png ./web-app-manifest-192x192.png ./web-app-manifest-512x512.png ./ABOUT ./LICENSE ./LICENSE-CONTENT ./dist/",
+    "build": "npm run clean && npm run build:static && npm run build:css && npm run build:js",
+    "watch:css": "mkdir -p dist && npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
+    "dev": "npm run build && concurrently -k \"npm run watch:css\" \"wrangler dev\"",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
   },
-  "devDependencies": {
-    "@tailwindcss/cli": "^4.3.5",
-    "tailwindcss": "^4.3.5",
-    "wrangler": "^4.166.0"
+   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
   }
 }

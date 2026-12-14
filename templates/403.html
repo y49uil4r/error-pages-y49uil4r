@@ -9,7 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>502 — Bad Gateway [ y49uil4r ]</title>
+    <title>403 — Forbidden [ y49uil4r ]</title>
 
     <!-- Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +21,10 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS (compiled) -->
-    <link rel="stylesheet" href="dist/output.css">
+    <link rel="stylesheet" href="/output.css">
 
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
 <body class="bg-white text-slate-900 flex items-center justify-center min-h-screen p-4">
 
@@ -36,31 +36,28 @@
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-slate-500"></span>
             </span>
-            502 — Bad Gateway
+            403 — Forbidden
         </div>
 
         <!-- Icon -->
         <div class="flex justify-center mb-8">
             <div class="w-24 h-24 rounded-full bg-slate-100 flex items-center justify-center">
-                <i data-lucide="unplug" class="w-12 h-12 text-slate-400"></i>
+                <i data-lucide="shield-off" class="w-12 h-12 text-slate-400"></i>
             </div>
         </div>
 
         <!-- Title -->
-        <h1 class="text-6xl md:text-7xl font-extrabold text-slate-900 mb-3 tracking-tight">
-            502
+        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight">
+            Access Denied
         </h1>
-        <p class="text-sm text-slate-400 mb-10 mono tracking-wider">
-            BAD_GATEWAY
-        </p>
 
         <!-- Description -->
         <p class="text-base text-slate-500 mb-10 leading-relaxed max-w-md mx-auto">
-            The server received an invalid response from the upstream. Please try again in a moment.
+            You don't have permission to access this resource. If you believe this is a mistake, please contact the site administrator.
         </p>
 
         <!-- CTA Primary -->
-        <a href="https://y49uil4r.dev"
+        <a id="cta-link" href="/"
            class="inline-flex items-center justify-center gap-2 bg-slate-700 text-white text-sm font-bold px-8 py-3 rounded-lg shadow-md shadow-slate-500/20 hover:bg-slate-800 transition-all mb-6">
             Back to the hub
             <span class="text-[10px]">↗</span>
@@ -68,26 +65,24 @@
 
         <!-- CTA Secondary -->
         <div class="flex items-center justify-center">
-            <a href="mailto:hello@y49uil4r.dev"
+            <a id="report-link" href="mailto:report@y49uil4r.com"
                class="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-slate-700 transition-colors">
                 <i data-lucide="mail" class="w-3 h-3"></i>
-                Report an issue
+                Contact support
             </a>
         </div>
 
         <!-- Footer -->
         <footer class="text-center text-[10px] text-slate-400 mt-16">
             <p>
-                © 2026 <a href="https://y49uil4r.dev/" class="hover:text-slate-700 transition-colors">y49uil4r · 
-                <a href="https://y49uil4r.dev/LICENSE" class="hover:text-slate-700 transition-colors">MIT</a> ·
-                <a href="https://y49uil4r.dev/LICENSE-CONTENT" class="hover:text-slate-700 transition-colors">All Rights Reserved</a>
+                © 2026 · <a id="ecosystem-link" href="https://y49uil4r.dev/" class="hover:text-slate-700 transition-colors">y49 Ecosystem</a> · 
+                <a href="ABOUT" class="hover:text-slate-700 transition-colors">About y49 Ecosystem</a> ·
+                <a id="contact-link" href="mailto:hello@y49uil4r.com" class="hover:text-slate-700 transition-colors">Contact</a> ·
+                <a id="security-link" href="/.well-known/security.txt" class="hover:text-slate-700 transition-colors">Security.txt</a>
             </p>
         </footer>
 
-    </main>
-
-    <script>
-        lucide.createIcons();
-    </script>
+        <!-- Script -->
+        <script src="/error.js" defer></script>
 </body>
 </html>

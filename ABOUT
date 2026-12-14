@@ -1,0 +1,9 @@
+About y49 Ecosystem
+
+y49 Ecosystem is my personal project: an independent development space where I build, document, and share the tools and infrastructure I use every day.
+
+It stems from my work as an Infrastructure Engineer focused on performance and security. Here I bring together my robust foundations (Linux, Proxmox, Incus) and my fast, secure low-level systems (eBPF, Go/C). It is not a company or a commercial product: it is my laboratory, my notebook, and my portfolio, all under a single identity.
+
+The ecosystem includes components such as y49.Lab (my experimentation and prototyping lab), along with notes, books, and tools that I publish as I learn. Everything is guided by a simple principle: Fast & Secure by Design.
+
+I write to share what I learn, with clear code, accessible documentation, and open licenses like MIT. y49 Ecosystem grows organically, without haste and with no other ambition than to be useful to me and, if it serves, to anyone who finds it.
