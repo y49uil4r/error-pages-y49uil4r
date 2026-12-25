@@ -15,6 +15,7 @@ function getRootTld(hostname = window.location.hostname) {
 const rootTld = getRootTld();
 const contactEmail = `hello@y49uil4r.${rootTld}`;
 const reportEmail  = `report@y49uil4r.${rootTld}`;
+const ecosystemUrl = `https://y49uil4r.${rootTld}/`;
 
 // ============================================================
 // Centralized ecosystem configuration
@@ -88,11 +89,24 @@ ecosystem.forEach(item => {
 });
 
 // ============================================================
-// Rewrite footer contact email based on active root TLD
+// Rewrite footer links based on active root TLD
 // ============================================================
 const contactLink = document.getElementById('contact-link');
 if (contactLink) {
     contactLink.setAttribute('href', `mailto:${contactEmail}`);
+}
+
+const ecosystemLink = document.getElementById('ecosystem-link');
+if (ecosystemLink) {
+    ecosystemLink.setAttribute('href', ecosystemUrl);
+}
+
+// ============================================================
+// Update copyright year dynamically
+// ============================================================
+const yearEl = document.getElementById('copyright-year');
+if (yearEl) {
+    yearEl.textContent = `© ${new Date().getFullYear()}`;
 }
 
 // ============================================================

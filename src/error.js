@@ -15,6 +15,7 @@ function getRootTld(hostname = window.location.hostname) {
 const rootTld = getRootTld();
 const contactEmail = `hello@y49uil4r.${rootTld}`;
 const reportEmail  = `report@y49uil4r.${rootTld}`;
+const ecosystemUrl = `https://y49uil4r.${rootTld}/`;
 
 // ============================================================
 // 1. Inicializar iconos de Lucide (si están cargados)
@@ -53,9 +54,22 @@ if (reportLink) {
 }
 
 // ============================================================
-// 4. Reescribir emails del footer según el TLD actual
+// 4. Rewrite footer links based on active root TLD
 // ============================================================
 const contactLink = document.getElementById('contact-link');
 if (contactLink) {
     contactLink.setAttribute('href', `mailto:${contactEmail}`);
+}
+
+const ecosystemLink = document.getElementById('ecosystem-link');
+if (ecosystemLink) {
+    ecosystemLink.setAttribute('href', ecosystemUrl);
+}
+
+// ============================================================
+// 5. Update copyright year dynamically
+// ============================================================
+const yearEl = document.getElementById('copyright-year');
+if (yearEl) {
+    yearEl.textContent = `© ${new Date().getFullYear()}`;
 }
