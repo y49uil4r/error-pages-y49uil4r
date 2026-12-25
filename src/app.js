@@ -4,6 +4,19 @@
 // ============================================================
 
 // ============================================================
+// 0. Utilidades: TLD raíz según el host actual
+// ============================================================
+function getRootTld(hostname = window.location.hostname) {
+    if (hostname === 'y49uil4r.dev' || hostname.endsWith('.y49uil4r.dev')) return 'dev';
+    if (hostname === 'y49uil4r.com' || hostname.endsWith('.y49uil4r.com')) return 'com';
+    return 'dev'; // fallback para localhost / preview / otros
+}
+
+const rootTld = getRootTld();
+const contactEmail = `hello@y49uil4r.${rootTld}`;
+const reportEmail  = `report@y49uil4r.${rootTld}`;
+
+// ============================================================
 // Centralized ecosystem configuration
 // ============================================================
 const ecosystem = [
@@ -73,6 +86,14 @@ ecosystem.forEach(item => {
     `;
     linksContainer.appendChild(a);
 });
+
+// ============================================================
+// Rewrite footer contact email based on active root TLD
+// ============================================================
+const contactLink = document.getElementById('contact-link');
+if (contactLink) {
+    contactLink.setAttribute('href', `mailto:${contactEmail}`);
+}
 
 // ============================================================
 // Initialize Lucide icons
